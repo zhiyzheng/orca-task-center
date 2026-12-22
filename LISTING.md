@@ -1,6 +1,6 @@
 # Task Center · 任务中心
 
-![Task Center](assets/cover.png)
+![Task Center](assets/cover.jpg)
 
 ## 中文
 

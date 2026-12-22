@@ -2,11 +2,27 @@
 
 English · [简体中文](README.zh-CN.md)
 
-![Three conversation cards with a checkmark and an attention badge](assets/cover.png)
+![Three conversation cards with a checkmark and an attention badge](assets/cover.jpg)
 
 Find the agent waiting for your decision, then review the work that came back. Task Center groups your Orca conversations by topic in the sidebar and in a browser. Open a card to compare your last message, the current activity, and the agent’s latest reply.
 
-> **Release status** — This repository currently provides documentation and [listing materials](LISTING.md). The installable plugin and companion service are pending publication. Task Center is not yet listed in the Orca community directory.
+## Install v0.2.0
+
+On macOS, install Orca 1.4.246 or later, Git and Python 3.10+. Run the following command. Orca prints the permissions and a version-specific approval command. Review the source and permissions before running that command.
+
+```sh
+orca plugin install zhiyzheng/orca-task-center@v0.2.0
+```
+
+Start the companion service in a separate terminal. Skip this step if Task Center already runs on port 8765.
+
+```sh
+git clone --branch v0.2.0 --depth 1 https://github.com/zhiyzheng/orca-task-center.git
+cd orca-task-center
+python3 -m task_center serve
+```
+
+Leave the terminal open. The service listens on loopback and reads conversations and items from local and paired environments through the Orca CLI every 120 seconds. Model summaries are off by default. Other local processes can access this endpoint. Press Ctrl+C to stop the service and uninstall the panel in Orca’s plugin settings. The cache remains in `~/Library/Application Support/orca-task-center`.
 
 ## Open your dashboard
 

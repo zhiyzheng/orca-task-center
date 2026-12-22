@@ -2,11 +2,27 @@
 
 简体中文 · [English](README.md)
 
-![任务中心封面，三张叠放的对话卡片和一个待确认标记](assets/cover.png)
+![任务中心封面，三张叠放的对话卡片和一个待确认标记](assets/cover.jpg)
 
 多个智能体同时工作时，先看谁在等你，再看哪些结果可以验收。任务中心把你和智能体的对话按主题整理到 Orca 侧边栏和浏览器里。点开一张卡片，就能对照你最后说的话、智能体当前的进展和它最后的回复。
 
-> **发布状态**　这里先提供使用说明和[插件卡片素材](LISTING.md)。仓库尚未提供可安装的插件和配套服务，也尚未被 Orca 社区插件库收录。
+## 安装 v0.2.0
+
+适用于 macOS，需安装 Orca 1.4.246 或更高版本、Git 和 Python 3.10+。先在终端执行以下命令。Orca 会显示代码权限和该版本专属的批准命令，核对来源和权限后执行它。
+
+```sh
+orca plugin install zhiyzheng/orca-task-center@v0.2.0
+```
+
+另开终端启动配套服务。已有服务在 8765 端口运行时跳过此步。
+
+```sh
+git clone --branch v0.2.0 --depth 1 https://github.com/zhiyzheng/orca-task-center.git
+cd orca-task-center
+python3 -m task_center serve
+```
+
+保持终端运行。服务仅监听本机，每 120 秒通过 Orca CLI 读取本机和配对环境的对话与事项，模型摘要默认关闭。缓存保存在 `~/Library/Application Support/orca-task-center`。同机其他进程也能访问本地接口。按 Ctrl+C 停止服务，在 Orca 设置的插件页卸载面板。卸载不会删除缓存。
 
 ## 两个入口怎么用
 

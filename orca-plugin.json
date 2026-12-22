@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "id": "task-center-panel",
+  "name": "Task Center · 任务中心",
+  "version": "0.2.0",
+  "description": "Track agent progress, questions and replies in Orca and your browser. Requires the local Python service. 在面板和网页查看智能体进度与待确认问题，需启动本地服务。",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "task-center",
+        "title": "任务中心",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "publisher": "zhiyzheng",
+  "license": "LicenseRef-Task-Center",
+  "repository": "https://github.com/zhiyzheng/orca-task-center",
+  "cover": {"path":"assets/cover.jpg","alt":"Task Center"}
+}

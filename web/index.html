@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任务中心</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="line1">
+    <span class="brand">任务中心</span>
+    <span id="fresh" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="refresh" class="ghost" title="让服务重新采集一轮，读最新的看板">立即刷新</button>
+  </div>
+  <div id="tiles" class="tiles"></div>
+  <div id="chips" class="chips"></div>
+  <div class="line2">
+    <input id="q" type="search" placeholder="搜索主题、你说过的话、智能体…（搜索时连近期、更早和忽略里的主题一起找）" aria-label="搜索">
+    <span id="coverage" class="cov"></span>
+  </div>
+</header>
+<main id="board"><p class="muted pad">正在读取看板…</p></main>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
